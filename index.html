@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halda Hackathon Judging Scorecard</title>
+<link href="https://assets.halda.ai/brand/fonts.css" rel="stylesheet">
+<style>
+  :root{
+    --blue:#4FABFF;
+    --ink:#111111;
+    --body:#333333;
+    --muted:#666666;
+    --line:#E6E6E6;
+    --card:#F6F7F9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:#FFFFFF;color:var(--ink);
+    font-family:"Plus Jakarta Sans","Lato",Helvetica,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto;padding:32px 24px 64px;}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:16px;}
+  header img{height:30px;width:auto;}
+  .crit-tag{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+  h1{font-size:30px;font-weight:800;margin:0 0 6px;letter-spacing:-.01em;}
+  .sub{font-size:15px;color:var(--body);margin:0 0 28px;max-width:640px;}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em;}
+  .field input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:15px;color:var(--ink);background:#fff;}
+  .field input:focus{outline:none;border-color:var(--blue);}
+
+  .group{border:1px solid var(--line);border-radius:16px;padding:20px 20px 8px;margin-bottom:18px;}
+  .group-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px;}
+  .group-name{font-size:19px;font-weight:800;}
+  .weight{font-size:12px;font-weight:700;color:var(--blue);white-space:nowrap;}
+  .group-roll{font-size:13px;font-weight:700;color:var(--ink);background:var(--card);border-radius:10px;padding:6px 12px;white-space:nowrap;}
+  .group-roll span{color:var(--blue);}
+  .group-desc{font-size:13px;color:var(--body);margin:0 0 18px;font-style:italic;}
+
+  .sub-item{padding:14px 0;border-top:1px solid var(--line);}
+  .sub-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
+  .sub-name{font-size:15px;font-weight:700;}
+  .sub-q{font-size:13px;color:var(--muted);margin:4px 0 12px;}
+  .sub-q b{color:var(--body);font-weight:700;}
+  .scale{display:flex;gap:8px;}
+  .scale button{
+    flex:1;padding:11px 0;border:1px solid var(--line);border-radius:10px;background:#fff;
+    font:inherit;font-size:15px;font-weight:800;color:var(--ink);cursor:pointer;transition:all .12s ease;
+  }
+  .scale button:hover{border-color:var(--blue);}
+  .scale button.active{background:var(--blue);border-color:var(--blue);color:var(--ink);}
+
+  .total{
+    background:var(--ink);border-radius:16px;padding:24px;margin-top:24px;color:#fff;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  }
+  .total-label{font-size:13px;font-weight:700;color:#fff;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px;}
+  .total-sub{font-size:13px;color:#999;}
+  .total-num{font-size:52px;font-weight:800;color:var(--blue);line-height:1;}
+  .total-num small{font-size:20px;color:#fff;font-weight:700;}
+  .breakdown{font-size:12px;color:#999;margin-top:10px;line-height:1.6;}
+  .breakdown strong{color:#fff;}
+  .actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;}
+  .btn{padding:12px 20px;border-radius:12px;font:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:var(--ink);}
+  .btn:hover{opacity:.9;}
+  @media(max-width:560px){.meta{grid-template-columns:1fr;}h1{font-size:24px;}.total-num{font-size:42px;}.group-head{flex-wrap:wrap;}}
+  @media print{.actions{display:none;}.scale button,.total{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="https://assets.halda.ai/brand/HaldaWordmark-Black.png" alt="Halda">
+    <span class="crit-tag">Hackathon Judging</span>
+  </header>
+
+  <h1>How we pick a winner.</h1>
+  <p class="sub">Score each sub-criterion 1&ndash;5 (1 = not at all, 5 = nailed it). Sub-scores average up to each pillar, then pillars weight to the final. The bracketed prompts are what to actually ask or test at the demo. Judged by Jon Grover (Head of Product) and Jonny Linford (Engineering Manager).</p>
+
+  <div class="meta">
+    <div class="field"><label>Team / Project</label><input id="team" type="text" placeholder="Team name"></div>
+    <div class="field"><label>Judge</label><input id="judge" type="text" placeholder="Your name"></div>
+  </div>
+
+  <!-- STUDENT EXPERIENCE -->
+  <div class="group" data-key="se" data-weight="40">
+    <div class="group-head">
+      <span class="group-name">Student Experience</span>
+      <span class="weight">40% weight</span>
+      <span class="group-roll">Rolls up to: <span class="roll-val">&mdash;</span> / 5</span>
+    </div>
+    <p class="group-desc">Does a real student get a meaningfully better answer than Googling? Would they come back?</p>
+
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Better than the baseline</span></div>
+      <p class="sub-q"><b>Ask:</b> Put the same question to Google/ChatGPT and to the agent &mdash; is the agent's answer more specific, actionable, and saves the student real time?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Personalized to the student</span></div>
+      <p class="sub-q"><b>Ask:</b> Does the answer change based on who the student is (major, year, deadlines, prior chats)? Try two different student profiles &mdash; do you get two genuinely different answers?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Clear &amp; trustworthy</span></div>
+      <p class="sub-q"><b>Ask:</b> Would a stressed 18-year-old understand this answer and believe it? Is it free of jargon, and does it cite or link where the info came from?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Reason to come back</span></div>
+      <p class="sub-q"><b>Ask:</b> Is there a hook that pulls the student back tomorrow? Does it remember the last conversation and pick up where they left off?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+  </div>
+
+  <!-- TECHNICAL EXECUTION -->
+  <div class="group" data-key="te" data-weight="35">
+    <div class="group-head">
+      <span class="group-name">Technical Execution</span>
+      <span class="weight">35% weight</span>
+      <span class="group-roll">Rolls up to: <span class="roll-val">&mdash;</span> / 5</span>
+    </div>
+    <p class="group-desc">Does the agent work? Is the data real? Can it handle edge cases without breaking?</p>
+
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">It actually works</span></div>
+      <p class="sub-q"><b>Test:</b> Run the core flow end to end live. Does it complete without errors, dead ends, or "imagine that this works" hand-waving?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Real, grounded data</span></div>
+      <p class="sub-q"><b>Test:</b> Ask something only answerable with real data. Is it accurate? Can they show the live source? Push on one fact &mdash; is it grounded or hallucinated?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Handles edge cases</span></div>
+      <p class="sub-q"><b>Test:</b> Feed it nonsense, an ambiguous question, and an out-of-scope request. Does it degrade gracefully and stay safe, or does it break or make things up?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Fast &amp; consistent</span></div>
+      <p class="sub-q"><b>Test:</b> Run the same request 2&ndash;3 times. Is the latency acceptable for a student, and are the results consistent rather than random?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+  </div>
+
+  <!-- CREATIVITY -->
+  <div class="group" data-key="cr" data-weight="25">
+    <div class="group-head">
+      <span class="group-name">Creativity</span>
+      <span class="weight">25% weight</span>
+      <span class="group-roll">Rolls up to: <span class="roll-val">&mdash;</span> / 5</span>
+    </div>
+    <p class="group-desc">Did you surprise us? Something we didn't spec but immediately want.</p>
+
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Novel approach</span></div>
+      <p class="sub-q"><b>Ask:</b> Did they solve it in a way you hadn't considered? Is the mechanic or angle genuinely new, or a predictable wrapper on an LLM?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Unspecced delight</span></div>
+      <p class="sub-q"><b>Ask:</b> What's here that wasn't in the brief that you'd want shipped? Is there a moment that made you go "oh, nice"?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Real insight into students</span></div>
+      <p class="sub-q"><b>Ask:</b> Does it reveal a non-obvious understanding of what students actually struggle with &mdash; a problem you wouldn't have thought to spec?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+  </div>
+
+  <div class="total">
+    <div>
+      <div class="total-label">Weighted total</div>
+      <div class="total-sub">Out of 5.0 &middot; sub-scores averaged, pillars weighted</div>
+      <div class="breakdown" id="breakdown">Score every sub-criterion to see the total.</div>
+    </div>
+    <div class="total-num" id="score">&mdash;<small> / 5</small></div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" onclick="window.print()">Print / Save PDF</button>
+    <button class="btn" id="reset">Reset</button>
+  </div>
+</div>
+
+<script>
+  var weights={se:0.40,te:0.35,cr:0.25};
+
+  document.querySelectorAll('.group').forEach(function(group){
+    group.querySelectorAll('.sub-item').forEach(function(item){
+      item.querySelectorAll('.scale button').forEach(function(b){
+        b.addEventListener('click',function(){
+          item.querySelectorAll('.scale button').forEach(function(x){x.classList.remove('active');});
+          b.classList.add('active');
+          render();
+        });
+      });
+    });
+  });
+
+  function groupRoll(group){
+    var vals=[];
+    group.querySelectorAll('.sub-item').forEach(function(item){
+      var a=item.querySelector('.scale button.active');
+      if(a) vals.push(parseInt(a.getAttribute('data-v'),10));
+    });
+    var total=group.querySelectorAll('.sub-item').length;
+    return {avg: vals.length?vals.reduce(function(s,v){return s+v;},0)/vals.length:null, done:vals.length, total:total};
+  }
+
+  function render(){
+    var rolls={};var allDone=true;
+    document.querySelectorAll('.group').forEach(function(group){
+      var key=group.getAttribute('data-key');
+      var r=groupRoll(group);
+      rolls[key]=r;
+      var rv=group.querySelector('.roll-val');
+      if(r.done===r.total){ rv.textContent=r.avg.toFixed(2); }
+      else { rv.textContent='—'; allDone=false; }
+    });
+
+    var el=document.getElementById('score');
+    var bd=document.getElementById('breakdown');
+    if(!allDone){
+      el.innerHTML='&mdash;<small> / 5</small>';
+      var parts=[];
+      ['se','te','cr'].forEach(function(k){ parts.push(rolls[k].done+'/'+rolls[k].total); });
+      bd.textContent='Sub-criteria scored — SE '+parts[0]+', TE '+parts[1]+', CR '+parts[2]+'. Finish all to see the total.';
+      return;
+    }
+    var total=rolls.se.avg*weights.se+rolls.te.avg*weights.te+rolls.cr.avg*weights.cr;
+    var pct=Math.round(total/5*100);
+    el.innerHTML=total.toFixed(2)+'<small> / 5</small>';
+    bd.innerHTML='SE '+rolls.se.avg.toFixed(2)+'×0.40 + TE '+rolls.te.avg.toFixed(2)+'×0.35 + CR '+rolls.cr.avg.toFixed(2)+'×0.25 = <strong>'+total.toFixed(2)+'</strong> &nbsp;·&nbsp; '+pct+'%';
+  }
+
+  document.getElementById('reset').addEventListener('click',function(){
+    document.querySelectorAll('.scale button').forEach(function(b){b.classList.remove('active');});
+    document.getElementById('team').value='';
+    document.getElementById('judge').value='';
+    render();
+  });
+</script>
+</body>
+</html>
