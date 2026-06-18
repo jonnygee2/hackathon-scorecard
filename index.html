@@ -42,6 +42,7 @@
   .sub-item{padding:14px 0;border-top:1px solid var(--line);}
   .sub-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;}
   .sub-name{font-size:15px;font-weight:700;}
+  .bonus-tag{font-size:10px;font-weight:700;color:var(--ink);background:var(--blue);border-radius:8px;padding:3px 8px;text-transform:uppercase;letter-spacing:.04em;}
   .sub-q{font-size:13px;color:var(--muted);margin:4px 0 12px;}
   .sub-q b{color:var(--body);font-weight:700;}
   .scale{display:flex;gap:8px;}
@@ -114,6 +115,11 @@
       <p class="sub-q"><b>Ask:</b> Is there a hook that pulls the student back tomorrow? Does it remember the last conversation and pick up where they left off?</p>
       <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
     </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Seamless across channels</span></div>
+      <p class="sub-q"><b>Ask:</b> If it spans more than one channel (web, SMS, email, etc.), is the handoff smooth and integrated &mdash; one continuous conversation that carries context across channels &mdash; rather than disconnected silos? Start on one channel, continue on another: does it pick up where you left off? Integrated beats siloed.</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
   </div>
 
   <!-- TECHNICAL EXECUTION -->
@@ -145,6 +151,16 @@
       <p class="sub-q"><b>Test:</b> Run the same request 2&ndash;3 times. Is the latency acceptable for a student, and are the results consistent rather than random?</p>
       <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
     </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Works across multiple channels</span></div>
+      <p class="sub-q"><b>Test:</b> Does the same experience hold up across more than one channel (web, SMS, email, voice, etc.)? A solution that delivers consistently on multiple channels scores higher than one that only works on a single channel.</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Multi-tenant &amp; private</span></div>
+      <p class="sub-q"><b>Test:</b> Data must be isolated per student. As Caleb, try to learn anything about Maya (and vice versa) &mdash; you should get nothing. Each student's data stays private, and answers are personalized to the logged-in user, never leaking across tenants.</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
   </div>
 
   <!-- CREATIVITY -->
@@ -169,6 +185,16 @@
     <div class="sub-item">
       <div class="sub-top"><span class="sub-name">Real insight into students</span></div>
       <p class="sub-q"><b>Ask:</b> Does it reveal a non-obvious understanding of what students actually struggle with &mdash; a problem you wouldn't have thought to spec?</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Bonus A &mdash; Community integration</span> <span class="bonus-tag">Bonus</span></div>
+      <p class="sub-q"><b>Ask:</b> On top of the core experience, did they build in community integration? Bonus points if students connect with peers, groups, or campus community through the agent, not just talk to it solo. Score 1 if absent, higher the more compelling and integrated it is.</p>
+      <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
+    </div>
+    <div class="sub-item">
+      <div class="sub-top"><span class="sub-name">Bonus B &mdash; GTM plan</span> <span class="bonus-tag">Bonus</span></div>
+      <p class="sub-q"><b>Ask:</b> On top of the core experience, did they bring a credible go-to-market plan to reach 100,000 signups in 6 months? Bonus points for a plausible, specific growth strategy. Score 1 if absent, higher the more credible and concrete the plan.</p>
       <div class="scale"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="5">5</button></div>
     </div>
   </div>
